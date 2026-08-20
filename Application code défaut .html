@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diagnostic Clim — Codes défauts</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
+
+:root{
+  --bg:#1b1f26;
+  --panel:#242a33;
+  --panel-2:#2c333e;
+  --line:#3a4250;
+  --amber:#ffb238;
+  --amber-dim:#8a6423;
+  --teal:#57d6c4;
+  --red:#ff6b5e;
+  --text:#eef1f5;
+  --muted:#8b95a5;
+}
+
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:
+    radial-gradient(ellipse at top left, #232a34 0%, var(--bg) 55%);
+  color:var(--text);
+  font-family:'IBM Plex Sans', sans-serif;
+  min-height:100vh;
+  padding:32px 16px 64px;
+}
+
+.wrap{max-width:720px;margin:0 auto;}
+
+/* header */
+header{margin-bottom:28px;}
+.eyebrow{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:12px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--amber);
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-bottom:10px;
+}
+.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--amber);box-shadow:0 0 8px var(--amber);animation:pulse 2.2s ease-in-out infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.35;}}
+h1{
+  font-size:28px;
+  line-height:1.2;
+  margin:0 0 8px;
+  font-weight:700;
+  letter-spacing:-.01em;
+}
+.sub{color:var(--muted);font-size:14.5px;line-height:1.5;max-width:56ch;}
+
+/* panel that looks like an LCD control unit */
+.device{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:22px;
+  margin-top:24px;
+  box-shadow:0 20px 40px -20px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.03);
+}
+
+.field{margin-bottom:16px;}
+.field:last-child{margin-bottom:0;}
+label{
+  display:block;
+  font-family:'IBM Plex Mono',monospace;
+  font-size:11px;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:7px;
+}
+
+.brand-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.brand-btn{
+  position:relative;
+  background:var(--panel-2);
+  border:1px solid var(--line);
+  color:var(--text);
+  padding:12px 8px;
+  border-radius:9px;
+  font-family:'IBM Plex Sans',sans-serif;
+  font-weight:600;
+  font-size:13px;
+  cursor:pointer;
+  transition:.15s ease;
+  text-align:center;
+}
+.brand-btn:hover{border-color:var(--amber-dim);}
+.brand-btn.active{
+  background:linear-gradient(180deg, rgba(255,178,56,.16), rgba(255,178,56,.06));
+  border-color:var(--amber);
+  color:var(--amber);
+}
+.lc-dot{
+  display:inline-block;
+  width:6px;height:6px;
+  border-radius:50%;
+  background:var(--red);
+  margin-left:5px;
+  vertical-align:middle;
+  box-shadow:0 0 6px rgba(255,107,94,.7);
+}
+
+.warn-banner{
+  display:flex;
+  gap:10px;
+  align-items:flex-start;
+  background:rgba(255,107,94,.08);
+  border:1px solid rgba(255,107,94,.3);
+  border-radius:10px;
+  padding:12px 14px;
+  margin-bottom:16px;
+  font-size:13px;
+  line-height:1.5;
+  color:var(--text);
+}
+.warn-banner b{color:var(--red);}
+
+.type-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.type-btn{
+  background:var(--panel-2);
+  border:1px solid var(--line);
+  color:var(--text);
+  padding:10px 8px;
+  border-radius:9px;
+  font-size:13px;
+  cursor:pointer;
+  transition:.15s ease;
+  text-align:center;
+}
+.type-btn.active{border-color:var(--teal);color:var(--teal);background:rgba(87,214,196,.08);}
+
+input[type=text]{
+  width:100%;
+  background:#14181e;
+  border:1px solid var(--line);
+  color:var(--amber);
+  font-family:'IBM Plex Mono',monospace;
+  font-size:22px;
+  letter-spacing:.06em;
+  padding:14px 16px;
+  border-radius:9px;
+  outline:none;
+  transition:.15s ease;
+}
+input[type=text]::placeholder{color:#4a5162;font-size:16px;letter-spacing:normal;}
+input[type=text]:focus{border-color:var(--amber);box-shadow:0 0 0 3px rgba(255,178,56,.12);}
+
+input[type=text].model-input{
+  color:var(--text);
+  font-family:'IBM Plex Sans',sans-serif;
+  font-size:14px;
+  letter-spacing:normal;
+  padding:11px 14px;
+}
+
+.go{
+  width:100%;
+  margin-top:20px;
+  background:var(--amber);
+  color:#20160a;
+  border:none;
+  padding:14px;
+  border-radius:9px;
+  font-weight:700;
+  font-size:15px;
+  cursor:pointer;
+  letter-spacing:.01em;
+  transition:.15s ease;
+}
+.go:hover{background:#ffc25c;}
+.go:active{transform:translateY(1px);}
+
+/* result */
+#result{margin-top:22px;}
+.card{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:22px;
+  animation:rise .25s ease;
+}
+@keyframes rise{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+
+.card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap;}
+.code-tag{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:26px;
+  font-weight:700;
+  color:var(--amber);
+  letter-spacing:.03em;
+}
+.brand-tag{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:11px;
+  color:var(--muted);
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  margin-top:4px;
+}
+.sev{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:11px;
+  padding:5px 10px;
+  border-radius:99px;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  font-weight:600;
+  white-space:nowrap;
+}
+.sev.low{background:rgba(87,214,196,.12);color:var(--teal);border:1px solid rgba(87,214,196,.3);}
+.sev.medium{background:rgba(255,178,56,.12);color:var(--amber);border:1px solid rgba(255,178,56,.3);}
+.sev.high{background:rgba(255,107,94,.12);color:var(--red);border:1px solid rgba(255,107,94,.3);}
+
+.row{margin-bottom:14px;}
+.row:last-child{margin-bottom:0;}
+.row-label{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:11px;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:5px;
+}
+.row-text{font-size:14.5px;line-height:1.55;color:var(--text);}
+
+.divider{height:1px;background:var(--line);margin:16px 0;}
+
+.model-echo{
+  font-size:13px;
+  color:var(--muted);
+  background:var(--panel-2);
+  border:1px solid var(--line);
+  padding:9px 12px;
+  border-radius:8px;
+  margin-top:16px;
+}
+.model-echo b{color:var(--text);}
+
+.notfound{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:22px;
+}
+.notfound h3{margin:0 0 8px;font-size:16px;}
+.notfound p{color:var(--muted);font-size:14px;line-height:1.6;margin:0 0 6px;}
+
+.disclaimer{
+  margin-top:26px;
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.6;
+  border-top:1px solid var(--line);
+  padding-top:16px;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow"><span class="dot"></span>Diagnostic climatisation</div>
+    <h1>Décodeur de codes défauts</h1>
+    <p class="sub">Sélectionnez la marque, indiquez le code affiché sur votre climatiseur et obtenez la cause probable et la marche à suivre.</p>
+  </header>
+
+  <div class="device">
+
+    <div class="field">
+      <label>Marque</label>
+      <div class="brand-row" id="brandRow">
+        <button class="brand-btn" data-brand="mitsubishi">Mitsubishi Electric</button>
+        <button class="brand-btn" data-brand="panasonic">Panasonic</button>
+        <button class="brand-btn" data-brand="daikin">Daikin</button>
+        <button class="brand-btn" data-brand="hitachi">Hitachi</button>
+        <button class="brand-btn" data-brand="samsung">Samsung</button>
+        <button class="brand-btn" data-brand="lg">LG</button>
+        <button class="brand-btn" data-brand="midea">Midea</button>
+        <button class="brand-btn" data-brand="ariston">Ariston<span class="lc-dot" title="Marque peu documentée"></span></button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Unité concernée</label>
+      <div class="type-row" id="typeRow">
+        <button class="type-btn" data-type="interieure">Unité intérieure</button>
+        <button class="type-btn" data-type="exterieure">Unité extérieure</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Code défaut affiché</label>
+      <input type="text" id="codeInput" placeholder="ex. P1, H11, U4…" autocomplete="off">
+    </div>
+
+    <div class="field">
+      <label>Référence du modèle (optionnel)</label>
+      <input type="text" class="model-input" id="modelInput" placeholder="ex. MSZ-AY25VGK, CS-CZ35WKE, FTXM35N…" autocomplete="off">
+    </div>
+
+    <button class="go" id="searchBtn">Rechercher la solution</button>
+  </div>
+
+  <div id="result"></div>
+
+  <div class="disclaimer">
+    Ces informations sont des repères de diagnostic généraux issus de la documentation la plus courante par marque. La fiabilité varie selon la marque : Mitsubishi Electric, Panasonic, Daikin, Hitachi, Samsung, LG et Midea s'appuient sur une documentation solide ; Ariston (signalée par un point rouge) est peu documentée pour les climatiseurs et ses codes doivent être considérés comme indicatifs uniquement. La signification exacte d'un code peut aussi varier selon le modèle précis, la gamme et le type d'installation : croisez toujours le résultat avec la notice de votre appareil. N'intervenez jamais sur le compresseur, la carte électronique, le circuit frigorifique ou le câblage interne — faites appel à un professionnel pour ces éléments.
+  </div>
+
+</div>
+
+<script>
+const DB = {
+  mitsubishi: {
+    label: "Mitsubishi Electric",
+    codes: {
+      "P1": { meaning:"Erreur de capteur de température d'air intérieur.", cause:"Le capteur qui mesure la température ambiante renvoie une valeur incohérente.", solution:"Redémarrez le climatiseur et vérifiez l'état du filtre (encrassement). Si le code revient, faites contrôler le capteur ou la carte électronique par un professionnel.", severity:"medium" },
+      "P2": { meaning:"Erreur de sonde de tuyauterie.", cause:"La sonde qui surveille la température du circuit frigorifique envoie une donnée anormale.", solution:"Coupez puis remettez l'alimentation une fois. Si l'erreur persiste, faites vérifier la sonde, le câblage et la régulation par un technicien.", severity:"medium" },
+      "P9": { meaning:"Erreur de sonde de tuyauterie.", cause:"La sonde qui surveille la température du circuit frigorifique envoie une donnée anormale.", solution:"Coupez puis remettez l'alimentation une fois. Si l'erreur persiste, faites vérifier la sonde, le câblage et la régulation par un technicien.", severity:"medium" },
+      "E6": { meaning:"Problème de communication entre l'unité intérieure et l'unité extérieure.", cause:"Le dialogue entre les deux unités est interrompu (coupure, câblage, carte de communication).", solution:"Vérifiez qu'il n'y a pas eu de coupure électrique, puis redémarrez l'appareil. Si le défaut persiste, faites contrôler le câblage inter-unités ou la carte de communication.", severity:"medium" },
+      "E7": { meaning:"Problème de communication entre l'unité intérieure et l'unité extérieure.", cause:"Le dialogue entre les deux unités est interrompu (coupure, câblage, carte de communication).", solution:"Vérifiez qu'il n'y a pas eu de coupure électrique, puis redémarrez l'appareil. Si le défaut persiste, faites contrôler le câblage inter-unités ou la carte de communication.", severity:"medium" },
+      "P4": { meaning:"Erreur de capteur de drainage ou flotteur ouvert.", cause:"Un problème d'évacuation des condensats est détecté (bac plein, capteur défaillant).", solution:"Contrôlez si l'évacuation des condensats semble bouchée ou si de l'eau est visible sous l'unité. Faites nettoyer la ligne d'évacuation et vérifier le capteur si besoin.", severity:"low" },
+      "P5": { meaning:"Défaut de pompe de relevage ou débordement de drainage.", cause:"La pompe qui évacue les condensats est en défaut ou le bac déborde.", solution:"Arrêtez la climatisation et vérifiez s'il y a une fuite ou un bac plein. Si le code persiste, faites contrôler la pompe de vidange par un professionnel.", severity:"low" },
+      "P6": { meaning:"Protection contre le gel ou la surchauffe.", cause:"Le système se met en sécurité pour éviter le givrage ou une surchauffe de l'échangeur.", solution:"Nettoyez les filtres, vérifiez que rien ne bloque les entrées et sorties d'air, puis redémarrez. Si le problème revient, un diagnostic plus poussé est nécessaire.", severity:"medium" },
+      "P8": { meaning:"Anomalie de température de tuyauterie (selon la gamme).", cause:"La sonde ou le circuit frigorifique signale une température anormale sur la tuyauterie.", solution:"Coupez puis relancez le système. Si l'erreur revient, faites vérifier la sonde, le circuit frigorifique et l'échange thermique en vous appuyant sur la notice du modèle.", severity:"medium" },
+      "E4": { meaning:"Erreur de réception du signal de télécommande.", cause:"L'unité intérieure ne reçoit pas correctement le signal de la télécommande.", solution:"Remplacez les piles de la télécommande, faites un reset et vérifiez qu'aucun obstacle ne gêne le signal. Si cela ne suffit pas, le récepteur ou la télécommande peut être en cause.", severity:"low" },
+      "PB": { meaning:"Défaut du moteur de ventilateur intérieur (selon la gamme).", cause:"Le moteur du ventilateur de l'unité intérieure tourne mal ou se bloque.", solution:"Arrêtez l'appareil et vérifiez qu'aucun bruit anormal ou blocage n'est visible. Confirmez la panne à l'aide de la documentation technique du modèle, puis faites intervenir un professionnel.", severity:"medium" },
+      "FB": { meaning:"Erreur du système de contrôle de l'unité intérieure.", cause:"La carte de commande de l'unité intérieure présente une anomalie.", solution:"Tentez une coupure électrique de quelques minutes puis redémarrez. Si le code revient, la carte de commande doit être contrôlée ou remplacée par un professionnel.", severity:"medium" },
+      "U1": { meaning:"Anomalie de pression ou protection liée à la surchauffe (selon le modèle).", cause:"Le circuit extérieur détecte une pression ou une température anormale.", solution:"Vérifiez que l'unité extérieure n'est pas obstruée par des feuilles, poussières ou objets. Si l'erreur persiste, faites contrôler le circuit par un professionnel.", severity:"high" },
+      "UD": { meaning:"Anomalie de pression ou protection liée à la surchauffe (selon le modèle).", cause:"Le circuit extérieur détecte une pression ou une température anormale.", solution:"Vérifiez que l'unité extérieure n'est pas obstruée par des feuilles, poussières ou objets. Si l'erreur persiste, faites contrôler le circuit par un professionnel.", severity:"high" },
+      "U2": { meaning:"Température de refoulement anormale ou défaut du circuit frigorifique (à confirmer selon modèle).", cause:"Le compresseur ou le circuit frigorifique fonctionne hors des paramètres normaux.", solution:"Ne forcez pas le fonctionnement. Faites vérifier la charge frigorifique, les sondes et l'état général du circuit par un professionnel.", severity:"high" },
+      "U3": { meaning:"Sonde extérieure ouverte ou en court-circuit (selon les modèles).", cause:"La sonde de température de l'unité extérieure est défaillante ou mal câblée.", solution:"Redémarrez une fois pour écarter un défaut ponctuel. Si le code revient, faites contrôler la sonde extérieure et son câblage.", severity:"medium" },
+      "U4": { meaning:"Sonde extérieure ouverte ou en court-circuit (selon les modèles).", cause:"La sonde de température de l'unité extérieure est défaillante ou mal câblée.", solution:"Redémarrez une fois pour écarter un défaut ponctuel. Si le code revient, faites contrôler la sonde extérieure et son câblage.", severity:"medium" },
+      "U8": { meaning:"Protection du ventilateur extérieur ou défaut à confirmer sur l'unité extérieure.", cause:"Le ventilateur extérieur est gêné ou en anomalie de fonctionnement.", solution:"Vérifiez qu'aucun obstacle ne gêne le ventilateur extérieur. Si tout est dégagé mais que le code reste présent, faites contrôler le moteur ou la carte.", severity:"medium" },
+      "U9": { meaning:"Anomalie électrique ou défaut de capteur de courant (selon les gammes).", cause:"L'alimentation électrique ou l'électronique de puissance présente une anomalie.", solution:"Coupez l'alimentation, attendez quelques minutes puis remettez sous tension. Si l'erreur revient, faites contrôler l'alimentation électrique et l'électronique de puissance.", severity:"high" },
+      "UH": { meaning:"Anomalie électrique ou défaut de capteur de courant (selon les gammes).", cause:"L'alimentation électrique ou l'électronique de puissance présente une anomalie.", solution:"Coupez l'alimentation, attendez quelques minutes puis remettez sous tension. Si l'erreur revient, faites contrôler l'alimentation électrique et l'électronique de puissance.", severity:"high" },
+      "PL": { meaning:"Anomalie du circuit frigorifique.", cause:"Un défaut est détecté sur le circuit frigorifique (charge, pression, échange thermique).", solution:"Arrêtez l'appareil et faites intervenir un professionnel : ce défaut demande un diagnostic complet du circuit.", severity:"high" },
+      "E0": { meaning:"Rupture de communication entre l'unité intérieure et l'unité extérieure.", cause:"Alimentation coupée, câble de liaison endommagé (souvent rongé) ou carte électronique défaillante.", solution:"Vérifiez l'alimentation (disjoncteur, prise), l'état des câbles de liaison entre les deux unités et les connexions au bornier. Si tout est correct visuellement, faites appel à un technicien agréé pour la carte électronique.", severity:"medium" }
+    }
+  },
+  panasonic: {
+    label: "Panasonic",
+    codes: {
+      "H11": { meaning:"Aucune communication entre l'unité intérieure et l'unité extérieure, ou carte de contrôle défaillante.", cause:"Coupure ou mauvais contact sur la ligne de liaison, souvent après une surtension (orage). Peut aussi venir d'une carte de commande usée.", solution:"Faites un reset de 30 à 60 secondes (coupure électrique). Si H11 revient, faites inspecter le câblage inter-unités et les connexions aux cartes par un professionnel.", severity:"medium" },
+      "E11": { meaning:"Problème de communication entre l'unité intérieure et l'unité extérieure.", cause:"Coupure ou mauvais contact sur la ligne de liaison entre les deux unités.", solution:"Vérifiez que l'alimentation électrique est stable, sans coupure récente. Faites un reset ; si l'erreur persiste, faites contrôler le câblage et les cartes par un professionnel.", severity:"medium" },
+      "H12": { meaning:"La puissance totale des modules intérieurs ne correspond pas à celle des modules extérieurs.", cause:"Mauvais nombre d'unités intérieures déclarées par rapport à l'unité extérieure (souvent après une intervention sur l'installation).", solution:"Ce défaut nécessite la vérification de la configuration de l'installation par un professionnel — ne pas tenter de reset répété.", severity:"medium" },
+      "H14": { meaning:"Problème sur le capteur de température d'air intérieur.", cause:"Le capteur mesure une température hors plage (au-dessus de +46°C ou en dessous de -56°C), signe d'une coupure ou d'un court-circuit du capteur.", solution:"Redémarrez l'appareil. Si le code persiste, faites contrôler ou remplacer le capteur de température par un technicien.", severity:"low" },
+      "H15": { meaning:"Problème sur le capteur de température du compresseur.", cause:"Coupure ou court-circuit du capteur de température du compresseur.", solution:"Redémarrez l'appareil. Si le code persiste, faites contrôler le capteur par un technicien — évitez de faire tourner l'appareil en continu avec ce défaut.", severity:"medium" },
+      "H16": { meaning:"Faible consommation de courant détectée sur le module extérieur.", cause:"Souvent lié à un manque de fluide frigorigène (fuite probable) ou à un module IPM défaillant.", solution:"N'insistez pas avec des redémarrages répétés. Faites contrôler la charge de fluide frigorigène et le module de puissance par un professionnel.", severity:"high" },
+      "H17": { meaning:"Problème sur le capteur de température, côté unité extérieure (équivalent du H14 pour l'extérieur).", cause:"Coupure ou court-circuit du capteur de température de l'unité extérieure.", solution:"Redémarrez l'appareil. Si le code persiste, faites contrôler ou remplacer le capteur extérieur par un technicien.", severity:"low" },
+      "H90": { meaning:"Anomalie de communication ou de synchronisation (selon modèle) — à confirmer avec la notice.", cause:"Défaut de synchronisation entre modules électroniques.", solution:"Faites un reset. Si le code persiste, faites contrôler l'installation par un professionnel.", severity:"medium" },
+      "F90": { meaning:"La vitesse du compresseur ne se synchronise plus avec le signal du processeur (défaut onduleur).", cause:"Enroulements du compresseur endommagés, résistance anormale, ou dysfonctionnement du circuit onduleur de la carte extérieure.", solution:"N'insistez pas avec des redémarrages répétés — arrêtez l'appareil. Ce défaut nécessite une mesure de résistance et de tension par un professionnel.", severity:"high" },
+      "F91": { meaning:"Fonctionnement incorrect du circuit de réfrigération ou déclenchement de la protection basse pression.", cause:"Vanne trois voies de l'unité extérieure défectueuse, ou anomalie du circuit frigorifique.", solution:"Arrêtez l'appareil et faites intervenir un professionnel pour un diagnostic complet du circuit frigorifique.", severity:"high" }
+    }
+  },
+  daikin: {
+    label: "Daikin",
+    codes: {
+      "A1": { meaning:"Carte de circuit imprimé (PCB) de l'unité intérieure défectueuse.", cause:"Usure naturelle des composants de la carte (relais, condensateurs) ou défaut d'installation électrique.", solution:"Ne redémarrez pas en boucle. Faites contrôler la carte électronique par un technicien — les composants (relais, condensateurs) doivent être vérifiés avant tout remplacement.", severity:"high" },
+      "A6": { meaning:"Moteur du ventilateur ou du volet directionnel bloqué.", cause:"Le volet motorisé (ou le ventilateur selon le modèle) rencontre une résistance mécanique ou une panne moteur.", solution:"Vérifiez qu'aucun objet ne bloque le volet ou le ventilateur. Si le blocage n'est pas visible, faites contrôler le moteur par un professionnel.", severity:"medium" },
+      "U0": { meaning:"Manque de réfrigérant ou débit d'air insuffisant.", cause:"Fuite de fluide frigorigène ou obstruction limitant la circulation d'air.", solution:"Vérifiez que rien n'obstrue les entrées/sorties d'air. Une charge insuffisante en fluide nécessite impérativement l'intervention d'un professionnel habilité (fluides frigorigènes).", severity:"high" },
+      "U1": { meaning:"Problème de communication entre l'unité intérieure et l'unité extérieure.", cause:"Câble de liaison endommagé, cosse oxydée, ou disjoncteur ayant coupé l'alimentation extérieure.", solution:"Contrôlez visuellement le câblage accessible et les protections électriques du tableau. Coupez le disjoncteur 30 secondes puis remettez sous tension. Si le défaut persiste, faites contrôler la carte électronique.", severity:"medium" },
+      "U2": { meaning:"Problème de communication interne à l'unité intérieure, ou sous-tension/surtension d'alimentation.", cause:"Anomalie électrique interne à l'unité ou tension d'alimentation hors plage.", solution:"Vérifiez la tension d'alimentation et les connexions internes. Faites contrôler l'installation électrique par un professionnel si le défaut persiste.", severity:"medium" },
+      "U4": { meaning:"Échange de données interrompu entre l'unité intérieure et l'unité extérieure.", cause:"Câble de communication endommagé (cosse oxydée, fil pincé, rongeur) ou disjoncteur différentiel déclenché côté extérieur ; parfois une surtension après un orage.", solution:"Coupez le disjoncteur 30 secondes, remettez sous tension. Si U4 disparaît et ne revient pas, c'était une perturbation passagère. S'il revient, faites contrôler le câble de communication et la carte électronique par un professionnel.", severity:"medium" },
+      "E1": { meaning:"Dysfonctionnement de la carte de circuit imprimé de la commande.", cause:"Anomalie de la carte électronique de contrôle.", solution:"Redémarrez l'appareil une fois. Si le défaut persiste, la carte doit être contrôlée par un technicien.", severity:"high" },
+      "E2": { meaning:"L'EEPROM (mémoire de configuration) ne fonctionne pas correctement à la mise sous tension.", cause:"Erreur de lecture de la mémoire de configuration de l'appareil.", solution:"Coupez l'alimentation quelques minutes puis remettez sous tension. Si l'erreur revient, faites contrôler la carte électronique par un professionnel.", severity:"medium" },
+      "E3": { meaning:"Déclenchement du pressostat haute pression (HPS).", cause:"Le compresseur fonctionne alors que la pression est trop élevée : échangeur extérieur encrassé, ventilateur défaillant ou surcharge de fluide.", solution:"Vérifiez visuellement que l'échangeur extérieur n'est pas encrassé ou obstrué. Ne forcez jamais un reset répété — risque d'endommager le compresseur. Faites intervenir un professionnel si le code persiste.", severity:"high" },
+      "E4": { meaning:"Déclenchement du pressostat basse pression (LPS).", cause:"Le compresseur fonctionne alors que la pression est trop basse, souvent lié à un manque de fluide frigorigène.", solution:"N'insistez pas avec des redémarrages répétés. Faites contrôler la charge de fluide frigorigène par un professionnel habilité.", severity:"high" },
+      "E5": { meaning:"Surchauffe du compresseur.", cause:"Le compresseur atteint une température anormalement élevée (surcharge, manque de fluide, ventilation insuffisante).", solution:"Arrêtez l'appareil et vérifiez que l'unité extérieure est bien ventilée et dégagée. Faites contrôler le compresseur et le circuit par un professionnel.", severity:"high" },
+      "E7": { meaning:"Problème de moteur de ventilateur.", cause:"Le moteur du ventilateur (intérieur ou extérieur selon le modèle) est bloqué ou défaillant.", solution:"Vérifiez qu'aucun obstacle ne gêne le ventilateur. Si le blocage n'est pas visible, faites contrôler le moteur par un technicien.", severity:"medium" },
+      "C9": { meaning:"Problème de capteur de température.", cause:"Un capteur de température renvoie une valeur incohérente (coupure ou court-circuit).", solution:"Redémarrez l'appareil. Si le code persiste, faites contrôler le capteur concerné par un professionnel.", severity:"low" },
+      "H9": { meaning:"Dysfonctionnement du capteur d'humidité.", cause:"Le capteur d'humidité de l'unité intérieure envoie une valeur anormale.", solution:"Redémarrez l'appareil. Si le défaut persiste, faites contrôler le capteur d'humidité par un technicien.", severity:"low" },
+      "L5": { meaning:"Surcharge du compresseur.", cause:"Le compresseur travaille au-delà de ses capacités normales (surcharge électrique ou mécanique).", solution:"Arrêtez l'appareil et évitez de le relancer en boucle. Faites contrôler le compresseur par un professionnel.", severity:"high" },
+      "J3": { meaning:"Dysfonctionnement de la thermistance du tuyau de refoulement.", cause:"Le capteur de température sur le tuyau de refoulement du compresseur est en défaut.", solution:"Faites contrôler la thermistance et son câblage par un professionnel — ne pas intervenir soi-même sur le circuit frigorifique.", severity:"medium" },
+      "J5": { meaning:"Dysfonctionnement de la thermistance du tuyau d'aspiration.", cause:"Le capteur de température sur le tuyau d'aspiration du compresseur est en défaut.", solution:"Faites contrôler la thermistance et son câblage par un professionnel — ne pas intervenir soi-même sur le circuit frigorifique.", severity:"medium" }
+    }
+  },
+  hitachi: {
+    label: "Hitachi",
+    codes: {
+      "E0": { meaning:"Défaut général du système — protection activée.", cause:"Surtension, court-circuit ou plusieurs défauts simultanés détectés.", solution:"Arrêtez l'appareil et coupez le disjoncteur. Ce code combine souvent plusieurs anomalies : faites contrôler l'installation par un professionnel avant toute relance.", severity:"high" },
+      "E1": { meaning:"Défaut de communication entre l'unité intérieure et l'unité extérieure.", cause:"Câble signal sectionné, mauvais contact ou connecteur mal serré — fréquent après un orage ou une intervention récente.", solution:"Vérifiez qu'aucun disjoncteur n'a sauté, puis faites un reset de 60 secondes. Si E1 revient, le câble de communication entre les deux unités doit être inspecté.", severity:"medium" },
+      "E05": { meaning:"Défaut de communication entre les unités.", cause:"Câble signal défaillant ou surtension réseau, souvent après une coupure secteur.", solution:"Faites un reset de 60 secondes après vérification du disjoncteur. Si le défaut persiste, faites contrôler le câblage signal.", severity:"medium" },
+      "E5": { meaning:"Surchauffe du compresseur ou surcharge du circuit.", cause:"Pression du fluide anormale, fuite de réfrigérant ou ventilation extérieure insuffisante.", solution:"Arrêt immédiat conseillé. Vérifiez que l'unité extérieure dispose d'un dégagement suffisant et que l'échangeur est propre. Un diagnostic de pression par un technicien habilité est nécessaire si le problème persiste.", severity:"high" },
+      "E6": { meaning:"Défaut de thermistance (sonde de température).", cause:"Une sonde de température de l'unité intérieure ou extérieure est hors service, parfois liée à une humidité excessive.", solution:"Un reset peut suffire si la sonde a été perturbée ponctuellement. Si E6 revient, la thermistance défaillante doit être identifiée et remplacée par un technicien.", severity:"medium" },
+      "E7": { meaning:"Surchauffe par obstruction de l'aération.", cause:"Filtre très encrassé ou unité extérieure obstruée, empêchant l'évacuation de la chaleur.", solution:"Nettoyez le filtre de l'unité intérieure et vérifiez que rien n'obstrue l'unité extérieure. Après nettoyage, faites un reset. Si E7 revient, un nettoyage professionnel de l'échangeur est nécessaire.", severity:"medium" },
+      "E8": { meaning:"Surintensité électrique sur l'unité intérieure.", cause:"Court-circuit du moteur du ventilateur ou carte électronique défaillante.", solution:"Arrêt immédiat conseillé. Faites contrôler le moteur du ventilateur et la carte électronique par un professionnel.", severity:"high" },
+      "E9": { meaning:"Défaut de thermistance d'air (sonde de température ambiante).", cause:"La sonde qui mesure la température ambiante est hors service.", solution:"Faites un reset. Si le code persiste, faites contrôler ou remplacer la sonde ambiante par un technicien.", severity:"medium" },
+      "EA": { meaning:"Surchauffe de l'unité extérieure.", cause:"Unité extérieure obstruée ou ventilateur extérieur bloqué, empêchant l'évacuation de la chaleur.", solution:"Arrêt immédiat conseillé. Vérifiez que rien n'obstrue l'unité extérieure. Si le dégagement est correct, faites contrôler le ventilateur par un professionnel.", severity:"high" },
+      "EB": { meaning:"Surintensité électrique sur l'unité extérieure.", cause:"Court-circuit ou carte électronique de l'unité extérieure défaillante.", solution:"Arrêt immédiat conseillé. Faites contrôler la carte électronique extérieure par un professionnel.", severity:"high" },
+      "F1": { meaning:"Défaut de la sonde d'évaporation.", cause:"La sonde de l'échangeur évaporateur est hors service — un givrage anormal est possible.", solution:"Faites un reset. Si le code persiste, faites contrôler la sonde de l'échangeur par un technicien.", severity:"medium" },
+      "F2": { meaning:"Défaut de la sonde de condensation.", cause:"La sonde de l'échangeur condenseur est hors service.", solution:"Faites un reset et vérifiez la pression si possible. Si le code persiste, faites contrôler la sonde par un technicien.", severity:"medium" },
+      "F3": { meaning:"Défaut de haute pression sur le circuit frigorifique.", cause:"Échangeur encrassé, ventilateur extérieur défaillant ou fluide en surcharge.", solution:"Arrêt immédiat requis — un circuit en haute pression excessive peut endommager la tuyauterie. Diagnostic par un technicien habilité aux fluides frigorigènes obligatoire.", severity:"high" },
+      "LO": { meaning:"Température extérieure hors plage de fonctionnement (pas une erreur).", cause:"Conditions climatiques extrêmes (trop froid ou trop chaud) pour le mode demandé.", solution:"Aucune action nécessaire dans l'immédiat. Si l'affichage persiste hors conditions extrêmes, faites vérifier l'appareil.", severity:"low" },
+      "HI": { meaning:"Température extérieure hors plage de fonctionnement (pas une erreur).", cause:"Conditions climatiques extrêmes (trop froid ou trop chaud) pour le mode demandé.", solution:"Aucune action nécessaire dans l'immédiat. Si l'affichage persiste hors conditions extrêmes, faites vérifier l'appareil.", severity:"low" },
+      "1": { meaning:"1 clignotement LED — défaut sonde de température ambiante (anciens modèles Shirokuma/RPC/RAS).", cause:"La thermistance qui mesure la température ambiante est défaillante.", solution:"Faites contrôler et remplacer la thermistance par un technicien.", severity:"medium" },
+      "2": { meaning:"2 clignotements LED — défaut sonde échangeur intérieur (anciens modèles).", cause:"La thermistance de l'échangeur intérieur est défaillante.", solution:"Faites contrôler et remplacer la thermistance par un technicien.", severity:"medium" },
+      "3": { meaning:"3 clignotements LED — défaut thermistance tuyau (anciens modèles).", cause:"La sonde de température du tuyau est défaillante.", solution:"Faites contrôler et remplacer la thermistance par un technicien.", severity:"medium" },
+      "4": { meaning:"4 clignotements LED — défaut communication unité intérieure/extérieure (anciens modèles).", cause:"Câblage signal 4 fils défaillant entre les deux unités.", solution:"Vérifiez le câblage puis faites un reset. Si le code revient, faites contrôler le câblage signal par un technicien.", severity:"medium" },
+      "5": { meaning:"5 clignotements LED — défaut haute pression, pressostat HP (anciens modèles).", cause:"La pression du circuit frigorifique dépasse le seuil de sécurité.", solution:"Arrêt immédiat. Diagnostic du circuit frigorifique et de l'échangeur extérieur par un professionnel habilité.", severity:"high" },
+      "6": { meaning:"6 clignotements LED — défaut basse pression, fuite fluide probable (anciens modèles).", cause:"Fuite de fluide frigorigène (R22 sur les modèles antérieurs à 2005, R410A ensuite).", solution:"Arrêt immédiat. Test d'étanchéité et recharge par un professionnel habilité. Sur les très anciens modèles au R22, un remplacement peut être plus pertinent qu'une réparation.", severity:"high" },
+      "7": { meaning:"7 clignotements LED — défaut compresseur, surcharge ou moteur (anciens modèles).", cause:"Le compresseur est en surcharge ou son moteur est défaillant.", solution:"Arrêt immédiat. Diagnostic du compresseur et mesure d'intensité par un professionnel.", severity:"high" },
+      "8": { meaning:"8 clignotements LED — défaut ventilateur unité extérieure (anciens modèles).", cause:"Le moteur du ventilateur extérieur ou son condensateur est défaillant.", solution:"Vérifiez le moteur du ventilateur extérieur et son condensateur. Faites intervenir un professionnel si besoin.", severity:"medium" },
+      "9": { meaning:"9 clignotements LED — défaut électronique, carte PCB (anciens modèles).", cause:"La carte électronique de commande est défaillante.", solution:"Faites contrôler et remplacer la carte électronique par un professionnel.", severity:"medium" }
+    }
+  },
+  samsung: {
+    label: "Samsung",
+    codes: {
+      "E1": { meaning:"Communication défaillante entre l'unité intérieure et l'unité extérieure (ancien modèle, équivalent E203).", cause:"Câble signal dégradé, surtension réseau ou variation de tension d'alimentation.", solution:"Faites un reset de 30 secondes. Si le code revient, inspectez le câblage inter-unités et la tension réseau.", severity:"medium" },
+      "E2": { meaning:"Sonde de température ambiante hors service (ancien modèle, équivalent E121).", cause:"La sonde de reprise d'air de l'unité intérieure est déconnectée ou défaillante.", solution:"Faites un reset. Si le code persiste, faites contrôler la sonde par un technicien.", severity:"medium" },
+      "E3": { meaning:"Ventilateur de l'unité intérieure bloqué (ancien modèle, équivalent E154).", cause:"Le moteur du ventilateur intérieur est bloqué ou défaillant.", solution:"Arrêt immédiat — ne pas forcer après reset, un ventilateur bloqué peut provoquer une surchauffe en cascade. Faites contrôler le moteur par un professionnel.", severity:"high" },
+      "E4": { meaning:"Moteur ventilateur ou encodeur défaillant (variante, ancien modèle).", cause:"Anomalie sur le moteur du ventilateur ou son capteur de rotation.", solution:"Arrêt immédiat. Faites contrôler le moteur du ventilateur par un professionnel.", severity:"high" },
+      "E6": { meaning:"Erreur EEPROM de la carte électronique intérieure (ancien modèle, équivalent E162).", cause:"La carte électronique de l'unité intérieure est endommagée ou mal configurée.", solution:"Arrêt immédiat. Faites contrôler la carte électronique par un professionnel.", severity:"high" },
+      "E121": { meaning:"Sonde de température ambiante de l'unité intérieure hors service.", cause:"La sonde de reprise d'air est déconnectée ou défaillante.", solution:"Faites un reset. Si le code revient, faites contrôler la sonde par un technicien.", severity:"medium" },
+      "E122": { meaning:"Sonde mi-échangeur de l'unité intérieure hors service.", cause:"La sonde de l'échangeur intérieur est défaillante.", solution:"Faites un reset. Si le code revient, faites contrôler la sonde par un technicien.", severity:"medium" },
+      "E154": { meaning:"Défaut du ventilateur de l'unité intérieure.", cause:"Moteur du ventilateur intérieur bloqué ou défaillant, souvent lié à l'encrassement par la poussière.", solution:"Arrêt immédiat — ne pas forcer après reset. Sur les cassettes, un nettoyage du ventilateur et de l'échangeur peut résoudre le problème si l'obstruction est en cause.", severity:"high" },
+      "E162": { meaning:"Erreur EEPROM de l'unité intérieure.", cause:"La carte électronique intérieure est endommagée ou mal configurée.", solution:"Arrêt immédiat. Faites contrôler la carte électronique par un professionnel.", severity:"high" },
+      "E203": { meaning:"Timeout de communication entre l'unité intérieure et l'unité extérieure (plus de 3 minutes).", cause:"Câble signal défaillant, surtension après un orage, ou carte électronique défaillante.", solution:"Faites un reset de 30 secondes. Si E203 revient, inspectez le câblage inter-unités et vérifiez la tension réseau. Un parafoudre est recommandé en zone exposée.", severity:"medium" },
+      "E237": { meaning:"Sonde de température de l'échangeur extérieur hors service.", cause:"La sonde extérieure est déconnectée ou défaillante.", solution:"Faites un reset. Si le code revient, faites contrôler la sonde par un technicien.", severity:"medium" },
+      "E251": { meaning:"Sonde de refoulement du compresseur hors service.", cause:"La sonde qui protège le compresseur en surveillant la température de refoulement est défaillante.", solution:"Faites un reset. Si le code revient, faites contrôler la sonde par un technicien.", severity:"medium" },
+      "E301": { meaning:"Capteur de haute pression détaché.", cause:"Le pressostat haute pression est débranché ou hors service.", solution:"Arrêt immédiat. Faites contrôler le pressostat par un professionnel habilité.", severity:"high" },
+      "E313": { meaning:"Vanne 4 voies défaillante.", cause:"La vanne d'inversion chauffage/froid est hors service — la climatisation peut rester bloquée dans un seul mode.", solution:"Arrêt immédiat. Faites contrôler la vanne 4 voies par un professionnel.", severity:"high" },
+      "E401": { meaning:"Gel de l'unité extérieure détecté.", cause:"Cycle de dégivrage défaillant ou givre excessif par temps froid.", solution:"Faites un reset. Si le code revient, faites contrôler le cycle de dégivrage par un technicien.", severity:"medium" },
+      "E416": { meaning:"Température de refoulement du compresseur trop élevée.", cause:"Fuite de fluide frigorigène ou compresseur en surcharge.", solution:"Arrêt immédiat — ne pas relancer. Test d'étanchéité et diagnostic de la charge de fluide obligatoires par un professionnel habilité.", severity:"high" },
+      "E422": { meaning:"Mouvement du réfrigérant bloqué ou vanne électronique de détente (EEV) hors service.", cause:"Vanne de service fermée ou vanne électronique de détente défaillante.", solution:"Arrêt immédiat. Faites contrôler les vannes par un professionnel habilité.", severity:"high" },
+      "E458": { meaning:"Défaut du ventilateur de l'unité extérieure.", cause:"Moteur du ventilateur extérieur bloqué ou défaillant.", solution:"Arrêt immédiat. Faites contrôler le moteur du ventilateur extérieur par un professionnel.", severity:"high" },
+      "E461": { meaning:"Erreur de démarrage du compresseur.", cause:"Court-circuit dans les enroulements du compresseur ou carte PCB onduleur défaillante.", solution:"Arrêt définitif jusqu'au diagnostic — ne jamais forcer un compresseur qui ne démarre pas. Faites intervenir un professionnel.", severity:"high" },
+      "E464": { meaning:"Surintensité du module IPM (module de puissance).", cause:"Module IPM défaillant, souvent lié à une surtension ou un compresseur en surcharge.", solution:"Arrêt immédiat. Faites contrôler le module de puissance par un professionnel.", severity:"high" },
+      "E466": { meaning:"Sous-tension sur le bus DC-Link.", cause:"Tension réseau insuffisante, condensateur défaillant sur la carte de puissance, ou compresseur en surcharge au démarrage.", solution:"Arrêt immédiat. Vérifiez la tension secteur (230V ±10%) avant d'appeler. Si la tension est correcte, faites contrôler le condensateur et la carte de puissance.", severity:"high" },
+      "E554": { meaning:"Détection de fuite de réfrigérant.", cause:"Le capteur de pression ou la logique de surveillance a détecté une perte de fluide frigorigène.", solution:"Arrêt immédiat — ne pas relancer. Test d'étanchéité et recharge obligatoires par un professionnel habilité aux fluides frigorigènes.", severity:"high" }
+    }
+  },
+  lg: {
+    label: "LG",
+    codes: {
+      "C5": { meaning:"Défaut de communication entre l'unité intérieure et l'unité extérieure (ancien modèle, équivalent CH05).", cause:"Câblage signal défaillant, carte électronique défectueuse ou surtension réseau.", solution:"Faites un reset de 5 minutes (spécificité LG). Si le code revient, une inspection du câblage 4 fils est nécessaire.", severity:"medium" },
+      "CA": { meaning:"Défaut moteur ventilateur unité intérieure (ancien modèle, équivalent CH10).", cause:"Ventilateur intérieur bloqué ou usé.", solution:"Arrêt immédiat — ne pas forcer après reset. Faites contrôler le moteur par un professionnel.", severity:"high" },
+      "CB": { meaning:"Défaut sonde température unité intérieure (ancien modèle, équivalent CH11).", cause:"Sonde TH1 déconnectée ou défaillante.", solution:"Faites un reset de 5 minutes. Si le code revient, faites contrôler la sonde par un technicien.", severity:"medium" },
+      "CC": { meaning:"Défaut sonde échangeur unité intérieure (ancien modèle, équivalent CH12).", cause:"Sonde TH2 de l'échangeur déconnectée ou hors service.", solution:"Faites un reset de 5 minutes. Si le code revient, faites contrôler la sonde par un technicien.", severity:"medium" },
+      "CF": { meaning:"Défaut sonde température extérieure (ancien modèle, équivalent CH15).", cause:"Sonde externe déconnectée ou défaillante.", solution:"Faites un reset de 5 minutes. Si le code revient, faites contrôler la sonde par un technicien.", severity:"medium" },
+      "F4": { meaning:"Fuite de fluide frigorigène, basse pression anormale (ancien modèle, équivalent CH38).", cause:"Fuite de fluide R32 ou R410A — protection du compresseur activée.", solution:"Arrêt immédiat — ne pas relancer. Intervention d'un technicien habilité aux fluides frigorigènes obligatoire.", severity:"high" },
+      "CH05": { meaning:"Défaut de communication entre l'unité intérieure et l'unité extérieure.", cause:"Câblage signal défaillant, carte électronique défectueuse ou surtension réseau après un orage.", solution:"Faites un reset de 5 minutes (spécificité LG). Si CH05 revient, une inspection du câblage 4 fils entre les unités est nécessaire. Un parafoudre est recommandé en zone exposée.", severity:"medium" },
+      "CH07": { meaning:"Conflit de mode entre unités (installation multi-split).", cause:"Modes ou températures différents demandés entre l'unité maître et les unités esclaves.", solution:"Vérifiez la configuration des modes sur chaque unité intérieure. Faites un reset de 5 minutes si besoin.", severity:"medium" },
+      "CH10": { meaning:"Défaut du moteur ventilateur de l'unité intérieure.", cause:"Ventilateur intérieur bloqué ou usé — sur les gammes ArtCool, moteur BLDC spécifique.", solution:"Arrêt immédiat — ne pas forcer après reset, le ventilateur bloqué provoque une surchauffe en cascade. Faites contrôler le moteur par un professionnel.", severity:"high" },
+      "CH11": { meaning:"Défaut de sonde de température de l'unité intérieure.", cause:"Sonde TH1 déconnectée ou défaillante.", solution:"Faites un reset de 5 minutes. Si le code revient, faites contrôler la sonde par un technicien.", severity:"medium" },
+      "CH12": { meaning:"Défaut de sonde de l'échangeur de l'unité intérieure.", cause:"Sonde TH2 de l'échangeur déconnectée ou hors service.", solution:"Faites un reset de 5 minutes. Si le code revient, faites contrôler la sonde par un technicien.", severity:"medium" },
+      "CH15": { meaning:"Défaut de sonde de température extérieure.", cause:"Sonde externe déconnectée ou défaillante.", solution:"Faites un reset de 5 minutes. Si le code revient, faites contrôler la sonde par un technicien.", severity:"medium" },
+      "CH21": { meaning:"Surtension compresseur ou carte électronique défaillante.", cause:"Surtension réseau ou compresseur en court-circuit.", solution:"Ne pas forcer — risque de court-circuit électrique. Diagnostic du compresseur et de la carte électronique obligatoire avant toute relance.", severity:"high" },
+      "CH34": { meaning:"Surchauffe système — haute pression anormale.", cause:"Échangeur extérieur encrassé, ventilateur extérieur faible, ou unité exposée en plein soleil sans protection.", solution:"Arrêt immédiat. Vérifiez que l'unité extérieure est propre et dégagée. Si CH34 revient après nettoyage, un diagnostic de pression est nécessaire.", severity:"high" },
+      "CH38": { meaning:"Fuite de fluide frigorigène — basse pression anormale.", cause:"Fuite de fluide R32 ou R410A — protection du compresseur activée.", solution:"Arrêt immédiat — ne pas relancer, au risque d'endommager le compresseur. Intervention d'un technicien habilité aux fluides frigorigènes obligatoire.", severity:"high" },
+      "CH53": { meaning:"Variante du CH05 — défaut de communication (certains modèles).", cause:"Même cause que CH05 : câblage ou carte électronique.", solution:"Faites un reset de 5 minutes. Si le code revient, faites contrôler le câblage et la carte électronique.", severity:"medium" },
+      "CH61": { meaning:"Température interne trop élevée en mode chauffage.", cause:"Filtre très encrassé ou obstruction du retour d'air.", solution:"Nettoyez le filtre en priorité, puis faites un reset. Si le code revient après nettoyage, faites contrôler le ventilateur.", severity:"medium" },
+      "CH67": { meaning:"Défaut du moteur ventilateur extérieur.", cause:"Ventilateur extérieur bloqué ou capteur de rotation défaillant.", solution:"Arrêt immédiat. Faites contrôler le moteur du ventilateur extérieur par un professionnel.", severity:"high" },
+      "FL": { meaning:"Bac à condensats plein (gainables et cassettes principalement).", cause:"Pompe de relevage hors service ou siphon bouché.", solution:"Vérifiez que le tuyau d'évacuation n'est pas obstrué et videz le bac si accessible. Si la pompe de relevage est hors service, faites intervenir un professionnel rapidement.", severity:"medium" },
+      "P2": { meaning:"Bac à condensats plein (gainables et cassettes principalement).", cause:"Pompe de relevage hors service ou siphon bouché.", solution:"Vérifiez que le tuyau d'évacuation n'est pas obstrué et videz le bac si accessible. Si la pompe de relevage est hors service, faites intervenir un professionnel rapidement.", severity:"medium" },
+      "CH90": { meaning:"Phase de test — pas une erreur réelle.", cause:"Affiché lors d'une mise en service ou d'un test système.", solution:"Aucune action nécessaire ; ce n'est pas un défaut.", severity:"low" },
+      "CH91": { meaning:"Phase de test — pas une erreur réelle.", cause:"Affiché lors d'une mise en service ou d'un test système.", solution:"Aucune action nécessaire ; ce n'est pas un défaut.", severity:"low" }
+    }
+  },
+  midea: {
+    label: "Midea",
+    codes: {
+      "E0": { meaning:"Erreur EEPROM ou erreur de communication.", cause:"Mémoire de configuration corrompue ou communication interrompue entre les unités.", solution:"Faites un reset en coupant l'alimentation quelques minutes. Si le code persiste, faites contrôler la carte électronique par un professionnel.", severity:"medium" },
+      "E1": { meaning:"Erreur de communication entre l'unité intérieure et l'unité extérieure.", cause:"Câblage défectueux entre les deux unités, ou carte électronique (intérieure ou extérieure) hors service.", solution:"Vérifiez l'état des connectiques électriques. Faites un reset. Si le code persiste, faites contrôler le câblage et les cartes électroniques par un professionnel.", severity:"medium" },
+      "E2": { meaning:"Fonctionnement anormal du capteur de température ambiante, ou erreur de signal de passage à zéro selon les modèles.", cause:"Capteur de température déconnecté ou défaillant.", solution:"Faites un reset. Si le problème persiste, le capteur doit être contrôlé et remplacé si besoin par un technicien.", severity:"medium" },
+      "E3": { meaning:"Vitesse du ventilateur intérieur incontrôlée.", cause:"Moteur du ventilateur intérieur défaillant ou capteur de vitesse hors service.", solution:"Vérifiez qu'aucun obstacle ne bloque le ventilateur. Si le code persiste, faites contrôler le moteur par un professionnel.", severity:"medium" },
+      "E4": { meaning:"Protection contre la surchauffe du compresseur.", cause:"Le compresseur atteint une température anormalement élevée.", solution:"Arrêt immédiat conseillé. Faites contrôler le compresseur et la charge de fluide par un professionnel.", severity:"high" },
+      "E5": { meaning:"Capteur de température extérieure ou du condenseur défectueux (ou surtension selon les modèles).", cause:"Sonde extérieure déconnectée, connecteur défaillant, ou pic de tension secteur.", solution:"Validez la tension secteur. Faites un reset. Si le code persiste, faites contrôler la sonde extérieure par un technicien.", severity:"medium" },
+      "E6": { meaning:"Circuit ouvert ou court-circuit de la sonde ambiante ou de l'évaporateur.", cause:"Sonde de température ambiante ou de l'évaporateur défaillante.", solution:"Faites un reset. Si le code persiste, faites contrôler la sonde concernée par un technicien.", severity:"medium" },
+      "E7": { meaning:"Vitesse du ventilateur extérieur incontrôlée.", cause:"Moteur du ventilateur extérieur défaillant ou capteur de vitesse hors service.", solution:"Vérifiez qu'aucun obstacle ne bloque le ventilateur extérieur. Si le code persiste, faites contrôler le moteur par un professionnel.", severity:"medium" },
+      "EC": { meaning:"Dysfonctionnement du système de détection de fuite de fluide frigorigène.", cause:"Une fuite de réfrigérant a été détectée par le capteur dédié.", solution:"Arrêt immédiat — ne pas relancer. Test d'étanchéité et recharge par un professionnel habilité aux fluides frigorigènes.", severity:"high" },
+      "P0": { meaning:"Protection du module Inverter (IGBT).", cause:"Le module de puissance qui pilote le compresseur détecte un courant anormalement élevé.", solution:"Arrêt immédiat. Faites contrôler le module Inverter par un professionnel.", severity:"high" },
+      "P1": { meaning:"Problème de tension d'alimentation (surtension ou sous-tension).", cause:"La tension secteur est hors de la plage normale de fonctionnement.", solution:"Vérifiez la tension secteur. Si elle est correcte et le code persiste, faites contrôler l'alimentation de l'appareil par un professionnel.", severity:"high" },
+      "P2": { meaning:"Sécurité compresseur contre haute température.", cause:"Le compresseur dépasse le seuil de température de sécurité.", solution:"Arrêt immédiat. Faites contrôler le compresseur et la ventilation extérieure par un professionnel.", severity:"high" },
+      "P4": { meaning:"Erreur de pilotage de l'onduleur du compresseur.", cause:"Le circuit qui pilote électroniquement le compresseur est en défaut.", solution:"Arrêt immédiat. Faites contrôler la carte onduleur par un professionnel.", severity:"high" },
+      "F1": { meaning:"Problème de capteur de température de l'air.", cause:"Sonde de température d'air défaillante.", solution:"Faites un reset. Si le code persiste, faites contrôler la sonde par un technicien.", severity:"low" },
+      "F2": { meaning:"Problème de capteur de température de l'évaporateur.", cause:"Sonde de l'évaporateur défaillante.", solution:"Faites un reset. Si le code persiste, faites contrôler la sonde par un technicien.", severity:"low" },
+      "F3": { meaning:"Problème de capteur de température du condenseur.", cause:"Sonde du condenseur défaillante.", solution:"Faites un reset. Si le code persiste, faites contrôler la sonde par un technicien.", severity:"low" }
+    }
+  },
+  ariston: {
+    label: "Ariston",
+    lowConfidence: true,
+    codes: {
+      "E1": { meaning:"Défaut de sonde de température intérieure (interprétation courante sur ce type d'appareil, à confirmer).", cause:"Sonde ambiante encrassée, déconnectée ou défaillante.", solution:"Vérifiez la propreté et le branchement de la sonde. Faites un reset. Si le code persiste, faites contrôler la sonde par un technicien — et confirmez impérativement avec la notice de votre modèle exact.", severity:"medium" },
+      "E2": { meaning:"Défaut de sonde extérieure ou de pression (interprétation courante, à confirmer).", cause:"Sonde extérieure déconnectée ou défaillante, parfois liée à une anomalie de pression.", solution:"Faites un reset. Si le code persiste, faites contrôler la sonde par un technicien — vérifiez la référence exacte dans la notice.", severity:"medium" },
+      "E4": { meaning:"Anomalie de la carte électronique (interprétation courante, à confirmer).", cause:"Surtension, humidité infiltrée, ou usure de la carte électronique.", solution:"Coupez l'alimentation au disjoncteur pendant au moins 15 minutes puis relancez. Si le code persiste, faites contrôler la carte électronique par un professionnel.", severity:"high" },
+      "E5": { meaning:"Problème de communication entre les unités, ou surtension (interprétation courante, à confirmer).", cause:"Câblage de liaison défaillant ou surcharge électrique.", solution:"Vérifiez les connexions. Faites un reset. Si le code persiste, faites contrôler le câblage par un professionnel.", severity:"medium" },
+      "E6": { meaning:"Défaut du moteur du ventilateur intérieur (interprétation courante, à confirmer).", cause:"Ventilateur bloqué, condensateur de démarrage défaillant ou moteur usé.", solution:"Coupez l'alimentation. Vérifiez qu'aucun objet ne bloque l'hélice. Si le défaut persiste, faites contrôler le moteur et son condensateur par un professionnel.", severity:"medium" },
+      "F6": { meaning:"Code observé sur certains appareils, signification non confirmée par une documentation fiable.", cause:"Non déterminée avec certitude pour cette marque.", solution:"Notez le code exact et le modèle précis, puis consultez la notice constructeur ou contactez le service après-vente Ariston — ce code n'a pas pu être confirmé par une source fiable.", severity:"medium" }
+    }
+  }
+};
+
+let selectedBrand = null;
+let selectedType = null;
+
+document.querySelectorAll('.brand-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.brand-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    selectedBrand = btn.dataset.brand;
+  });
+});
+
+document.querySelectorAll('.type-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const isActive = btn.classList.contains('active');
+    document.querySelectorAll('.type-btn').forEach(b=>b.classList.remove('active'));
+    if(!isActive){
+      btn.classList.add('active');
+      selectedType = btn.dataset.type;
+    } else {
+      selectedType = null;
+    }
+  });
+});
+
+const sevLabel = { low:"Vérif. simple", medium:"Prudence", high:"Technicien requis" };
+
+function normalizeCode(raw){
+  return raw.trim().toUpperCase().replace(/\s+/g,'').replace(/–|—/g,'-');
+}
+
+function render(){
+  const resultEl = document.getElementById('result');
+  const rawCode = document.getElementById('codeInput').value;
+  const modelVal = document.getElementById('modelInput').value.trim();
+
+  if(!selectedBrand){
+    resultEl.innerHTML = `<div class="notfound"><h3>Sélectionnez une marque</h3><p>Choisissez la marque de votre climatiseur avant de lancer la recherche.</p></div>`;
+    return;
+  }
+  if(!rawCode.trim()){
+    resultEl.innerHTML = `<div class="notfound"><h3>Entrez un code</h3><p>Saisissez le code affiché sur l'écran ou la télécommande de votre climatiseur.</p></div>`;
+    return;
+  }
+
+  const code = normalizeCode(rawCode);
+  const brandData = DB[selectedBrand];
+  const entry = brandData.codes[code];
+
+  const typeLabel = selectedType === 'interieure' ? 'Unité intérieure' : selectedType === 'exterieure' ? 'Unité extérieure' : null;
+
+  const warnBanner = brandData.lowConfidence
+    ? `<div class="warn-banner">⚠️ <span><b>Marque peu documentée.</b> Aucune source constructeur fiable n'a pu être trouvée pour Ariston — les informations ci-dessous sont des interprétations courantes pour ce type d'appareil, non confirmées. Vérifiez impérativement avec la notice de votre modèle exact avant d'agir.</span></div>`
+    : '';
+
+  if(entry){
+    resultEl.innerHTML = `
+      ${warnBanner}
+      <div class="card">
+        <div class="card-top">
+          <div>
+            <div class="code-tag">${code}</div>
+            <div class="brand-tag">${brandData.label}</div>
+          </div>
+          <div class="sev ${entry.severity}">${sevLabel[entry.severity]}</div>
+        </div>
+
+        <div class="row">
+          <div class="row-label">Signification</div>
+          <div class="row-text">${entry.meaning}</div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="row">
+          <div class="row-label">Cause probable</div>
+          <div class="row-text">${entry.cause}</div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="row">
+          <div class="row-label">Marche à suivre</div>
+          <div class="row-text">${entry.solution}</div>
+        </div>
+
+        ${(typeLabel || modelVal) ? `<div class="model-echo">${typeLabel ? `<b>${typeLabel}</b>` : ''}${typeLabel && modelVal ? ' — ' : ''}${modelVal ? `Modèle renseigné : <b>${modelVal}</b>` : ''} — pensez à croiser ce résultat avec la notice de ce modèle précis, l'interprétation d'un code pouvant varier d'une gamme à l'autre.</div>` : ''}
+      </div>
+    `;
+  } else {
+    resultEl.innerHTML = `
+      ${warnBanner}
+      <div class="notfound">
+        <h3>Code "${code}" non référencé pour ${brandData.label}${typeLabel ? ' — ' + typeLabel : ''}</h3>
+        <p>Ce code ne fait pas partie des défauts les plus courants recensés pour cette marque${modelVal ? ' sur le modèle ' + modelVal : ''}. Cela ne signifie pas qu'il n'existe pas : il peut être spécifique à une gamme ou à un système commercial (multi-split, DRV).</p>
+        <p>Vérifiez la notice ou le manuel de service correspondant à votre référence exacte, ou faites appel à un professionnel en lui communiquant le code, la marque et le modèle.</p>
+      </div>
+    `;
+  }
+}
+
+document.getElementById('searchBtn').addEventListener('click', render);
+document.getElementById('codeInput').addEventListener('keydown', e=>{ if(e.key==='Enter') render(); });
+document.getElementById('modelInput').addEventListener('keydown', e=>{ if(e.key==='Enter') render(); });
+</script>
+</body>
+</html>
